@@ -9,3 +9,6 @@ be switched back to **private** and rules re-verified.
 - No direct commits to `main` or `develop`
 - All work via `feature/*` branches → PR → 1 review → merge
 - Never commit secrets, `.env` files, or service-role keys
+
+## Design
+- ERD v1 (dbdiagram): https://dbdiagram.io/d/MIC-Academy-ERD-v1-6b279bf1458fa74b31129de5

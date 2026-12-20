@@ -1,0 +1,208 @@
+// ============================================================
+// MIC Academy — ERD v1
+// 15 entities, 22 relationships, composite uniques, indexes
+// ============================================================
+
+Table roles {
+  id uuid [pk]
+  name varchar [unique, not null, note: 'admin | club_leader | vice_leader | technical_coordinator | event_coordinator | instructor | student']
+  description text
+  created_at timestamptz [default: `now()`]
+}
+
+Table profiles {
+  id uuid [pk, note: 'references auth.users.id']
+  full_name varchar [not null]
+  email varchar [unique, not null]
+  avatar_url text
+  roll_number varchar
+  role_id uuid
+  is_active boolean [default: true]
+  created_at timestamptz [default: `now()`]
+  updated_at timestamptz
+}
+
+Table clubs {
+  id uuid [pk]
+  name varchar [unique, not null]
+  slug varchar [unique]
+  description text
+  logo_url text
+  created_by uuid
+  is_active boolean [default: true]
+  created_at timestamptz [default: `now()`]
+  updated_at timestamptz
+}
+
+Table club_members {
+  id uuid [pk]
+  club_id uuid       
+  user_id uuid                
+  role_id uuid
+  joined_at timestamptz [default: `now()`]
+  is_active boolean [default: true]
+  indexes {
+    (club_id, user_id) [unique]
+  }
+}
+
+Table courses {
+  id uuid [pk]
+  club_id uuid [not null]
+  title text
+  slug text [unique]
+  description text
+  thumbnail_url text
+  instructor_id uuid
+  is_published boolean [default: false]
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table course_enrollments {
+  id uuid [pk]
+  course_id uuid [not null]
+  student_id uuid [not null]
+  enrolled_at timestamptz [default: `now()`]
+  completed_at timestamptz
+  indexes {
+    (course_id, student_id) [unique]
+  }
+}
+
+Table lectures {
+  id uuid [pk]
+  course_id uuid
+  title text
+  description text
+  sequence integer
+  video_url text
+  is_published boolean [default: false]
+  created_at timestamptz
+  updated_at timestamptz
+  indexes {
+    (course_id, sequence)
+  }
+}
+
+Table learning_resources {
+  id uuid [pk]
+  lecture_id uuid
+  title text
+  resource_type text [note: 'pdf | link | file']
+  file_url text
+  external_url text
+  file_size bigint
+  created_at timestamptz [default: `now()`]
+}
+
+Table assignments {
+  id uuid [pk]
+  course_id uuid
+  title text
+  description text
+  instructions text
+  due_date timestamptz
+  max_score integer
+  requires_github boolean [default: false]
+  is_published boolean [default: false]
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table submissions {
+  id uuid [pk]
+  assignment_id uuid
+  student_id uuid
+  repo_url text
+  file_url text
+  status text [default: 'submitted', note: 'submitted | reviewed | graded']
+  score integer
+  submitted_at timestamptz [default: `now()`]
+  updated_at timestamptz
+  indexes {
+    (assignment_id, student_id)
+  }
+}
+
+Table submission_feedback {
+  id uuid [pk]
+  submission_id uuid
+  instructor_id uuid
+  feedback text
+  score integer
+  created_at timestamptz [default: `now()`]
+}
+
+Table lesson_progress {
+  id uuid [pk]
+  student_id uuid
+  lecture_id uuid
+  is_completed boolean [default: false]
+  completed_at timestamptz
+  indexes {
+    (student_id, lecture_id) [unique]
+  }
+}
+
+Table github_accounts {
+  id uuid [pk]
+  user_id uuid [unique]
+  github_username text
+  github_user_id text
+  access_token text [note: 'ENCRYPTED — never plaintext, never client-readable']
+  token_scopes text[]
+  connected_at timestamptz [default: `now()`]
+  updated_at timestamptz
+}
+
+Table notifications {
+  id uuid [pk]
+  user_id uuid
+  title text
+  message text
+  type text [note: 'assignment_due | new_lecture | new_course | feedback | status_update']
+  is_read boolean [default: false]
+  created_at timestamptz [default: `now()`]
+}
+
+Table knowledge_documents {
+  id uuid [pk]
+  club_id uuid
+  title text
+  description text
+  category text [note: 'leadership | technical | guidelines | archive']
+  file_url text
+  external_url text
+  uploaded_by uuid
+  visibility text [default: 'club_members', note: 'public | club_members | leaders_only']
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+// ============================================================
+// RELATIONSHIPS (22)
+// ============================================================
+
+Ref: profiles.role_id > roles.id [delete: restrict]
+Ref: clubs.created_by > profiles.id [delete: set null]
+Ref: club_members.club_id > clubs.id [delete: cascade]
+Ref: club_members.user_id > profiles.id [delete: cascade]
+Ref: club_members.role_id > roles.id [delete: restrict]
+Ref: courses.club_id > clubs.id [delete: cascade]
+Ref: courses.instructor_id > profiles.id [delete: set null]
+Ref: course_enrollments.course_id > courses.id [delete: cascade]
+Ref: course_enrollments.student_id > profiles.id [delete: cascade]
+Ref: lectures.course_id > courses.id [delete: cascade]
+Ref: learning_resources.lecture_id > lectures.id [delete: cascade]
+Ref: assignments.course_id > courses.id [delete: cascade]
+Ref: submissions.assignment_id > assignments.id [delete: cascade]
+Ref: submissions.student_id > profiles.id [delete: cascade]
+Ref: submission_feedback.submission_id > submissions.id [delete: cascade]
+Ref: submission_feedback.instructor_id > profiles.id [delete: set null]
+Ref: lesson_progress.student_id > profiles.id [delete: cascade]
+Ref: lesson_progress.lecture_id > lectures.id [delete: cascade]
+Ref: github_accounts.user_id > profiles.id [delete: cascade]
+Ref: notifications.user_id > profiles.id [delete: cascade]
+Ref: knowledge_documents.club_id > clubs.id [delete: cascade]
+Ref: knowledge_documents.uploaded_by > profiles.id [delete: set null]
