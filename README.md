@@ -8,3 +8,4 @@ be switched back to **private** and rules re-verified.
 **Until then, follow the PR-only workflow manually:**
 - No direct commits to `main` or `develop`
 - All work via `feature/*` branches → PR → 1 review → merge
+- Never commit secrets, `.env` files, or service-role keys
