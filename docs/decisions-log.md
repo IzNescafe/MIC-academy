@@ -21,6 +21,7 @@
 | 6 | 20 Dec 2026 | **GitHub repo is temporarily public** to enable branch protection on the Free plan. Will switch back to private once GitHub Pro (Student Pack) is approved. | Branch protection on private repos requires Pro/Team/Enterprise. Manual PR-only workflow applies until then. | Nes |
 | 7 | 20 Dec 2026 | **GitHub tokens stored in separate `github_tokens` table** with RLS enabled and no policies (service role only). `access_token` never lives in `github_accounts`. | RLS is row-level, not column-level. Separate table ensures the token is never client-readable. | Nes |
 | 8 | 20 Dec 2026 | **Supabase** is the primary backend platform (Auth + PostgreSQL + Storage). Next.js Route Handlers / Server Actions for server logic. No separate Express/NestJS server. | Reduces infrastructure complexity for a 2-person team. | Nes + Min Khant |
+| 9 | 21 Dec 2026 | Workload split revised: **Nes 70% / Min Khant 30%** (was 55/45). Day 3 tasks (Next.js scaffold + Supabase setup) done by Nes only. | Min Khant unavailable for Day 3 pair work. Nes takes full Day 3 work; future weeks rebalanced to keep total at 70/30. | Nes |
 
 ---
 
