@@ -25,6 +25,7 @@
 | 10 | 23 Dec 2026 | **Lectures are stored in-app (PDF / Video upload), not external links.** `lectures` table stores `material_type` (`pdf` or `video`), `file_url` (Supabase Storage), and optional `video_url` (embed). UI shows `View Lecture →` inside the app. | User (Min Khant) requirement: learners should stay inside MIC Academy to read/watch lectures. Supabase Storage handles files; external video URLs allowed as optional embed. | Min Khant + Nes |
 
 | 11 | 21 Dec 2026 | Students self-enroll in published courses; course detail public; lectures enrolled-only (or public if published); assignment submission Phase 1 = GitHub URL only; **notifications Phase 1 = in-app only. Email (Outlook) notifications deferred to Phase 2 (Week 11) — target: send to student Outlook email via Resend or SMTP.** | Answers Min Khant's UI wireframe §7 open questions | Nes |
+
 =======
 
 ---
