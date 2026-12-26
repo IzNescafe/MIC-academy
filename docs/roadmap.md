@@ -215,7 +215,7 @@
 | GitHub Integration | OAuth and API | Repository UI |
 | Progress Tracking | Database and Logic | Dashboard |
 | Knowledge Transfer | Backend and Security | Frontend |
-| Notifications | Backend | Frontend |
+| Notifications | Backend + Email (Outlook) | Frontend |
 | Testing | API and Security | Functional and UI |
 | Deployment | Lead | Collaborate |
 | Documentation | Collaborate | Collaborate |
@@ -255,6 +255,7 @@ The project is complete when:
 12. Critical bugs are resolved
 13. Technical documentation is complete
 14. Final demonstration is ready
+15. **Notifications work (in-app + Outlook email)**
 
 ---
 
@@ -264,3 +265,4 @@ The project is complete when:
 |---|---|---|
 | 20 Dec 2026 | Initial roadmap committed (from Master Plan §5–§6) | Nes |
 | 21 Dec 2026 | Workload split updated to 70/30 (Nes/Min Khant) | Nes |
+| 26 Dec 2026 | Added Outlook email notifications to Week 11 (Phase 2); updated Scope Management and Completion Criteria | Nes |
