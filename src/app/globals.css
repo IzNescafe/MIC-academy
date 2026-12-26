@@ -49,72 +49,73 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* MIC Academy — Warm Earthy Palette (from ui-wireframes.md §1) */
+  --background: #F4F3EF;        /* 30° White */
+  --foreground: #111111;        /* Black */
+  --card: #FAF6E8;              /* Linen */
+  --card-foreground: #111111;
+  --popover: #FAF6E8;
+  --popover-foreground: #111111;
+  --primary: #355E3B;           /* Evergreen */
+  --primary-foreground: #F4F3EF;
+  --secondary: #EAE2C6;         /* Almond */
+  --secondary-foreground: #111111;
+  --muted: #FDF7DF;             /* Cameo */
+  --muted-foreground: #5B5342;  /* Musket Brown */
+  --accent: #FBF3C9;            /* Classic Cream */
+  --accent-foreground: #111111;
+  --destructive: #DC2626;       /* Red error */
+  --border: #D6C6A8;            /* Sandtone */
+  --input: #D6C6A8;
+  --ring: #BFB295;              /* Wicker */
+  --chart-1: #355E3B;
+  --chart-2: #3E3A32;
+  --chart-3: #D4C7A9;
+  --chart-4: #9BA6AE;
+  --chart-5: #B0AC97;
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #3E3A32;           /* Dark Bronze */
+  --sidebar-foreground: #F4F3EF;
+  --sidebar-primary: #355E3B;   /* Evergreen */
+  --sidebar-primary-foreground: #F4F3EF;
+  --sidebar-accent: #355E3B;
+  --sidebar-accent-foreground: #F4F3EF;
+  --sidebar-border: #3E3A32;
+  --sidebar-ring: #BFB295;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #1F1D19;
+  --foreground: #F4F3EF;
+  --card: #2A2620;
+  --card-foreground: #F4F3EF;
+  --popover: #2A2620;
+  --popover-foreground: #F4F3EF;
+  --primary: #4A7A52;
+  --primary-foreground: #F4F3EF;
+  --secondary: #3E3A32;
+  --secondary-foreground: #F4F3EF;
+  --muted: #2E2A24;
+  --muted-foreground: #B0AC97;
+  --accent: #3B322B;
+  --accent-foreground: #F4F3EF;
+  --destructive: #DC2626;
+  --border: #3E3A32;
+  --input: #3E3A32;
+  --ring: #BFB295;
+  --chart-1: #4A7A52;
+  --chart-2: #F4F3EF;
+  --chart-3: #D4C7A9;
+  --chart-4: #9BA6AE;
+  --chart-5: #B0AC97;
+  --sidebar: #1F1D19;
+  --sidebar-foreground: #F4F3EF;
+  --sidebar-primary: #4A7A52;
+  --sidebar-primary-foreground: #F4F3EF;
+  --sidebar-accent: #3E3A32;
+  --sidebar-accent-foreground: #F4F3EF;
+  --sidebar-border: #3E3A32;
+  --sidebar-ring: #BFB295;
 }
 
 @layer base {
@@ -127,4 +128,46 @@
   html {
     @apply font-sans;
   }
+}
+
+/* ============================================================
+   MIC Academy — Gradient Utilities
+   ============================================================ */
+
+/* Page background — subtle warm gradient */
+.bg-page-gradient {
+  background: linear-gradient(135deg, #F4F3EF 0%, #FDF7DF 50%, #F4F3EF 100%);
+}
+
+/* Auth page background — soft radial glow */
+.bg-auth-gradient {
+  background: radial-gradient(ellipse at top, #FDF7DF 0%, #F4F3EF 60%, #EAE2C6 100%);
+}
+
+/* Sidebar gradient — dark bronze to deeper brown */
+.bg-sidebar-gradient {
+  background: linear-gradient(180deg, #3E3A32 0%, #2E2A24 100%);
+}
+
+/* Primary button gradient — evergreen to darker green */
+.bg-button-gradient {
+  background: linear-gradient(135deg, #355E3B 0%, #2A4A2F 100%);
+}
+.bg-button-gradient:hover {
+  background: linear-gradient(135deg, #2A4A2F 0%, #1F3623 100%);
+}
+
+/* Card gradient — linen to 30° white */
+.bg-card-gradient {
+  background: linear-gradient(180deg, #FAF6E8 0%, #F4F3EF 100%);
+}
+
+/* Hero glow — landing page */
+.bg-hero-glow {
+  background: radial-gradient(circle at 50% 0%, #FBF3C9 0%, #F4F3EF 50%, #EAE2C6 100%);
+}
+
+/* Accent badge gradient */
+.bg-badge-gradient {
+  background: linear-gradient(135deg, #D4C7A9 0%, #EAE2C6 100%);
 }
