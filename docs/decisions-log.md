@@ -23,7 +23,9 @@
 | 8 | 20 Dec 2026 | **Supabase** is the primary backend platform (Auth + PostgreSQL + Storage). Next.js Route Handlers / Server Actions for server logic. No separate Express/NestJS server. | Reduces infrastructure complexity for a 2-person team. | Nes + Min Khant |
 | 9 | 21 Dec 2026 | Workload split revised: **Nes 70% / Min Khant 30%** (was 55/45). Day 3 tasks (Next.js scaffold + Supabase setup) done by Nes only. | Min Khant unavailable for Day 3 pair work. Nes takes full Day 3 work; future weeks rebalanced to keep total at 70/30. | Nes |
 | 10 | 23 Dec 2026 | **Lectures are stored in-app (PDF / Video upload), not external links.** `lectures` table stores `material_type` (`pdf` or `video`), `file_url` (Supabase Storage), and optional `video_url` (embed). UI shows `View Lecture →` inside the app. | User (Min Khant) requirement: learners should stay inside MIC Academy to read/watch lectures. Supabase Storage handles files; external video URLs allowed as optional embed. | Min Khant + Nes |
-| 11 | 26 Dec 2026 | Students self-enroll in published courses; course detail public; lectures enrolled-only (or public if published); assignment submission Phase 1 = GitHub URL only; notifications Phase 1 = in-app only. | Answers Min Khant's UI wireframe §7 open questions. | Nes |
+
+| 11 | 21 Dec 2026 | Students self-enroll in published courses; course detail public; lectures enrolled-only (or public if published); assignment submission Phase 1 = GitHub URL only; notifications Phase 1 = in-app only. | Answers Min Khant's UI wireframe §7 open questions. | Nes |
+=======
 
 ---
 
