@@ -278,9 +278,9 @@ Every screen must implement:
 - [x] `D3-Course-Form`
 - [x] `E1-Lecture-Form` (PDF/Video Upload)
 - [x] `F1-GitHub-Settings`
-- [ ] `G1-Assignment-Detail`
-- [ ] `H1-Progress-Tracking`
-- [ ] `I1-Knowledge-Transfer`
+- [x] `G1-Assignment-Detail`
+- [x] `H1-Progress-Tracking`
+- [x] `I1-Knowledge-Transfer`
 
 ---
 
