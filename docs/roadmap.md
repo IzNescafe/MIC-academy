@@ -156,9 +156,10 @@
 
 ### Week 11: 2–8 Mar 2027 — Notifications & System Integration
 
-- Implement notification management
+- Implement notification management (in-app)
 - Assignment deadline notifications
 - Course update notifications
+- **Email notifications (Outlook) — send to student Outlook email via Resend/SMTP**
 - Integrate all modules
 - Improve navigation
 - Improve responsive layouts
@@ -229,7 +230,7 @@
 Authentication · Role-based access control · Club management · Course management · Lecture management · Assignment management · GitHub integration · Cloud deployment
 
 ### Priority 2 — Should Have
-Learning progress tracking · Knowledge transfer · Instructor feedback · Notifications
+Learning progress tracking · Knowledge transfer · Instructor feedback · Notifications (in-app + Outlook email in Week 11)
 
 ### Priority 3 — Optional (do not start before 17 Mar internal freeze)
 Gamification · Leaderboards · Advanced analytics · Certificate generation · Real-time chat
