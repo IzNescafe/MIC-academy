@@ -1,9 +1,9 @@
 # MIC Academy — UI Wireframes & Screen Specifications (v1)
 
 **Author:** Min Khant Nyan Tun (Frontend / UI Lead)  
-**Date:** 21 Dec 2026  
-**Status:** Day 1–2 Core Wireframes Complete (10/15) — F1 done  
-**Figma Link:** (https://www.figma.com/design/CrAMIefTsVFNc6mht4I4ZZ/MIC-Web?node-id=0-1&t=qUsxvmH0DnkzX9nO-1)
+**Date:** 26 Dec 2026  
+**Status:** All 15 Core Wireframes Complete (Day 1–2) — Aligned with RBAC & Decisions Log  
+**Figma Link:** [PASTE YOUR FIGMA LINK HERE]  
 **Aligned Docs:** `docs/decisions-log.md`, `docs/rbac-matrix.md`, `docs/rls-policies.md`
 
 ---
@@ -39,39 +39,46 @@ Based on Ply Gem Mastic Performance Metals palette, approved with Nes.
 | `--text-primary` | Black | `#111111` | Headings, main body text |
 | `--text-muted` | Musket Brown | `#5B5342` | Labels, secondary text, cancel button |
 | `--text-on-dark` | 30° White | `#F4F3EF` | Text on Dark Bronze / Evergreen |
-| `--accent-warm` | Desert Sand | `#D4C7A9` | Badges, tags |
+| `--accent-warm` | Desert Sand | `#D4C7A9` | Badges, tags, tech coordinator badge |
 | `--accent-deep` | Royal Brown | `#3B322B` | Deep panels, code blocks |
 | `--accent-charcoal` | Charcoal Grey | `#5B5D57` | Secondary dark surfaces |
 
 ### Semantic
 | Token | Color | Hex | Usage |
 |---|---|---|---|
-| `--error` | Red | `#DC2626` | Validation errors, overdue, destructive actions |
+| `--error` | Red | `#DC2626` | Form validation errors, overdue, destructive actions |
 | `--error-bg` | Soft Red | `#FEE2E2` | Error banner background |
 | `--success` | Evergreen | `#355E3B` | Submitted, Passed, GitHub Connected |
-| `--warning-bg` | Classic Cream | `#FBF3C9` | Pending, Due Soon |
+| `--warning-bg` | Classic Cream | `#FBF3C9` | Pending, Due Soon (use Musket Brown text) |
 
 **Readability rules:**
-- Never place Black text on Dark Bronze, Royal Brown, or Evergreen — use `#F4F3EF`.
-- Never use Sandtone / Wicker / Pebblestone Clay as text colors.
+- Never place Black text on Dark Bronze, Royal Brown, or Evergreen — use `#F4F3EF` instead.
+- Never use Sandtone / Wicker / Pebblestone Clay as text colors — borders/surfaces only.
 - Primary CTA = Evergreen `#355E3B` background + `#F4F3EF` text.
-- Form inputs use `#FFFFFF` or `#FDF7DF`.
+- Form inputs use `#FFFFFF` or `#FDF7DF` for clarity.
 
 ---
 
-## 2. Roles & Navigation
+## 2. Roles & Navigation (Aligned with `decisions-log.md` #5 & `rbac-matrix.md`)
 
-Roles (6): `admin`, `club_leader`, `vice_leader`, `technical_coordinator`, `event_coordinator`, `student`.
+Roles (6):
+1. `admin`
+2. `club_leader`
+3. `vice_leader`
+4. `technical_coordinator`
+5. `event_coordinator`
+6. `student`
 
-> **`instructor` is NOT a role.** It is `courses.instructor_id = auth.uid()`. The assigned instructor must hold `club_leader`, `vice_leader`, or `technical_coordinator` in that course's club.
+> **`instructor` is NOT a role.** It is a course-level assignment: `courses.instructor_id = auth.uid()`.  
+> The assigned instructor must hold `club_leader`, `vice_leader`, or `technical_coordinator` in that course's club.
 
 ### Sidebar Layout (Implemented in Figma)
-- Sidebar: `X = 0, Y = 0, W = 240, H = 1024`, Fill `#3E3A32`
-- Brand text: `X = 24, Y = 24`, size `18`, Bold, `#F4F3EF`
+- Sidebar rectangle: `X = 0`, `Y = 0`, `W = 240`, `H = 1024`, Fill `#3E3A32`
+- Brand text `MIC Academy`: `X = 24`, `Y = 24`, size `18`, Bold, `#F4F3EF`
 - Nav icons: `X = 20`, `W = 19`, `H = 19`
 - Nav labels: `X = 48`, size `14`, `#F4F3EF`
-- Active highlight: `X = 12, W = 216, H = 36`, Radius `6`, Fill `#355E3B`
-- Row rhythm: start `Y = 88`, spacing `44px`
+- Active row highlight: `X = 12`, `W = 216`, `H = 36`, Corner radius `6`, Fill `#355E3B`
+- Row vertical rhythm: start `Y = 88`, spacing `44px` per item
 
 ### Sidebar Nav Matrix
 
@@ -88,15 +95,15 @@ Roles (6): `admin`, `club_leader`, `vice_leader`, `technical_coordinator`, `even
 | Users | `/admin/users` | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Settings | `/admin/settings` | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-### Role Badge Colors
+### Role Badge Colors (Topbar / Profile)
 | Role | Background | Text |
 |---|---|---|
-| `admin` | `#3E3A32` | `#FAF6E8` |
-| `club_leader` | `#355E3B` | `#F4F3EF` |
-| `vice_leader` | `#5B5342` | `#F4F3EF` |
-| `technical_coordinator` | `#D4C7A9` | `#111111` |
-| `event_coordinator` | `#FBF3C9` | `#111111` |
-| `student` | `#9BA6AE` | `#111111` |
+| `admin` | `#3E3A32` (Dark Bronze) | `#FAF6E8` (Linen) |
+| `club_leader` | `#355E3B` (Evergreen) | `#F4F3EF` |
+| `vice_leader` | `#5B5342` (Musket Brown) | `#F4F3EF` |
+| `technical_coordinator` | `#D4C7A9` (Desert Sand) | `#111111` |
+| `event_coordinator` | `#FBF3C9` (Classic Cream) | `#111111` |
+| `student` | `#9BA6AE` (Victorian Grey) | `#111111` |
 
 ---
 
@@ -104,199 +111,230 @@ Roles (6): `admin`, `club_leader`, `vice_leader`, `technical_coordinator`, `even
 
 ### `A1-login`
 - Frame: `1440 × 1024`, Fill `#F4F3EF`
-- Card: `W = 400, H = 350`, `X = 520, Y = 332`, Fill `#FAF6E8`, Stroke `#D6C6A8`, Radius `12`
-- Title `Sign In`: `X = 544, Y = 362`, size `24`, Bold, `#111111`
-- Email input: `W = 352, H = 40, X = 544, Y = 400`, Fill `#FFFFFF`, Stroke `#D6C6A8`, Radius `6`, placeholder `Email` (`#5B5342`)
-- Password input: `W = 352, H = 40, X = 544, Y = 455`, same style
-- Button `Sign In`: `W = 352, H = 40, X = 544, Y = 520`, Fill `#355E3B`, Radius `6`, text `#F4F3EF`
-- Link: `Don't have an account? Register` at `X = 544, Y = 580`, color `#355E3B`
-- Error state placeholder: Red `#DC2626` inline message above button
+- Card: `W = 400`, `H = 350`, centered (`X = 520`, `Y = 332`), Fill `#FAF6E8`, Stroke `#D6C6A8`, Radius `12`
+- Title `Sign In`: `X = 544`, `Y = 362`, size `24`, Bold, `#111111`
+- Email input: `W = 352`, `H = 40`, `X = 544`, `Y = 400`, Fill `#FFFFFF`, Stroke `#D6C6A8`, Radius `6`, placeholder `Email` (`#5B5342`)
+- Password input: `W = 352`, `H = 40`, `X = 544`, `Y = 455`, same style, placeholder `Password`
+- Button `Sign In`: `W = 352`, `H = 40`, `X = 544`, `Y = 520`, Fill `#355E3B`, Radius `6`, text `#F4F3EF`
+- Link: `Don't have an account? Register` at `X = 544`, `Y = 580`, color `#355E3B`
+- Error state: Red `#DC2626` inline message above button when credentials invalid
 
 ### `A2-Register`
-- Duplicated from `A1-login`, card `H = 470`, `Y = 270`
+- Duplicated from `A1-login`, card height increased to `470`, card `Y = 270`
 - Title `Register`
-- Fields (`X = 544, W = 352, H = 40`): Full Name (`Y = 345`), Email (`Y = 400`), Password (`Y = 455`), Confirm Password (`Y = 510`)
-- Button `Create Account`: `Y = 575`, Evergreen
-- Link: `Already have an account? Sign In`: `Y = 630`
+- Fields (all `X = 544`, `W = 352`, `H = 40`, white fill, Sandtone stroke, radius 6):
+  - Full Name: `Y = 345`
+  - Email: `Y = 400`
+  - Password: `Y = 455`
+  - Confirm Password: `Y = 510`
+- Button `Create Account`: `Y = 575`, Fill `#355E3B`, text `#F4F3EF`
+- Link: `Already have an account? Sign In`: `Y = 630`, color `#355E3B`
 - Default role on signup = `student`
 
 ### `B1-Dashboard-Admin`
 - Frame `1440 × 1024`, Fill `#F4F3EF`
-- Sidebar Dark Bronze; active `Dashboard` Evergreen highlight; icons `X = 20`, labels `X = 48`
-- Nav: Dashboard, Clubs, Courses, Assignments, GitHub, Progress, Knowledge, Users, Settings
-- Topbar `X = 240, Y = 0, W = 1200, H = 64`, Fill `#FAF6E8`, bottom stroke `#D6C6A8`
-- Title `Dashboard` at `X = 264, Y = 18`, size `18`, Bold
-- Badge `Admin`: Dark Bronze pill `W = 86, H = 32, X = 1330, Y = 16`, text `#FAF6E8`
-- Welcome `Welcome back, Admin`: `X = 264, Y = 96`, size `24`, Bold
-- 4 Stat Cards (`W = 270, H = 110, Y = 150, X = 264 / 558 / 852 / 1146`): Total Users, Total Clubs, Total Courses, Active Enrollments
+- Sidebar (`W = 240`, `H = 1024`, Fill `#3E3A32`):
+  - Icons at `X = 20` (`19 × 19`), labels at `X = 48`
+  - Active item `Dashboard`: Evergreen highlight box `X = 12`, `Y = 88`, `W = 216`, `H = 36`, Radius `6`
+  - Nav items: Dashboard, Clubs, Courses, Assignments, GitHub, Progress, Knowledge, Users, Settings
+- Topbar (`X = 240`, `Y = 0`, `W = 1200`, `H = 64`, Fill `#FAF6E8`, bottom stroke `#D6C6A8`):
+  - Left title `Dashboard` at `X = 264`, `Y = 18`, size `18`, Bold, `#111111`
+  - Right badge `Admin`: Dark Bronze pill (`W = 86`, `H = 32`, `X = 1330`, `Y = 16`, Radius `16`), text `#FAF6E8`
+- Welcome header `Welcome back, Admin`: `X = 264`, `Y = 96`, size `24`, Bold, `#111111`
+- 4 Stat Cards (`W = 270`, `H = 110`, `Y = 150`, X = `264 / 558 / 852 / 1146`, Fill `#FAF6E8`, Stroke `#D6C6A8`, Radius `8`):
+  - Labels (`#5B5342`, size 14): `Total Users`, `Total Clubs`, `Total Courses`, `Active Enrollments`
+  - Values: `—` (`#111111`, size 28, Bold)
 
 ### `B1-Dashboard-Student`
-- Same shell; sidebar removes `Users`/`Settings`, adds `My Enrollments`
-- Badge `Student` (Victorian Grey `#9BA6AE`, Black text)
-- Welcome `Welcome back, Student`
-- Stat Cards: Enrolled Courses, Pending Assignments, Completed Lectures, GitHub Linked
+- Duplicated from `B1-Dashboard-Admin`
+- Sidebar removes `Users` and `Settings`; adds `My Enrollments`
+- Topbar badge: `Student` (Victorian Grey `#9BA6AE`, Black text)
+- Welcome header: `Welcome back, Student`
+- 4 Stat Cards labels: `Enrolled Courses`, `Pending Assignments`, `Completed Lectures`, `GitHub Linked`
 
 ---
 
-## 4. Completed Wireframes (Day 2 — 6 of 9)
+## 4. Day 2 Core Wireframes (Completed)
 
-### `C1-Club-List` ✅
-- Topbar title `Clubs`
-- Action row: Search (`X = 264, W = 360, H = 40`), Filter `All Clubs ▾` (`X = 640, W = 160, H = 40`), `+ New Club` (`X = 1184, W = 160, H = 40`, Evergreen; Admin only)
-- **7 existing MIIT clubs** in 3×3 grid, cards `W = 352, H = 180`, Fill `#FAF6E8`, Stroke `#D6C6A8`, Radius `8`:
+### `C1-Club-List`
+- Topbar title: `Clubs`
+- Action row (`Y = 148`):
+  - Search input: `X = 264`, `W = 360`, `H = 40`, Fill `#FFFFFF`, Stroke `#D6C6A8`, Radius `6`, placeholder `Search clubs...` (`#5B5342`)
+  - Filter dropdown: `X = 640`, `W = 160`, `H = 40`, Fill `#FAF6E8`, Stroke `#D6C6A8`, text `All Clubs ▾`
+  - `+ New Club` button (visible to `admin` + `club_leader` per `rbac-matrix.md`): `X = 1184`, `W = 160`, `H = 40`, Fill `#355E3B`, text `#F4F3EF`
+- Club Cards 3×3 grid (7 existing MIIT clubs):
+  - Card: `W = 352`, `H = 180`, Fill `#FAF6E8`, Stroke `#D6C6A8`, Radius `8`
+  - X positions: `264`, `640`, `1016`
+  - Y positions: `220`, `424`, `628`
+  - Inside each card:
+    - Club Name: size `18`, Bold, `#111111`
+    - Category / description snippet: size `13`, `#5B5342`
+    - Member count badge: `W = 100`, `H = 24`, Fill `#D4C7A9` (Desert Sand), text `#111111`
+    - `View Details →` link: size `14`, Bold, `#355E3B`
+  - Empty state: `No clubs found.`
 
-| # | Club Name | X | Y |
-|---|---|---|---|
-| 1 | Software Development Club | `264` | `220` |
-| 2 | Game Development Club | `640` | `220` |
-| 3 | Cybersecurity Club | `1016` | `220` |
-| 4 | Robotics & IoT Club | `264` | `424` |
-| 5 | UI/UX Club | `640` | `424` |
-| 6 | Web Development Club | `1016` | `424` |
-| 7 | AI Club | `264` | `628` |
+**7 Existing Clubs:**
+1. Software Development Club (`264, 220`) — `Projects, coding practice, team builds` — `45 Members`
+2. Game Development Club (`640, 220`) — `Unity, game jams, indie projects` — `30 Members`
+3. Cybersecurity Club (`1016, 220`) — `CTF, network security, ethical hacking` — `25 Members`
+4. Robotics & IoT Club (`264, 424`) — `Arduino, sensors, hardware builds` — `22 Members`
+5. UI/UX Club (`640, 424`) — `Design systems, Figma, user research` — `28 Members`
+6. Web Development Club (`1016, 424`) — `Next.js, React, full-stack projects` — `40 Members`
+7. AI Club (`264, 628`) — `Machine learning, Python, data science` — `35 Members`
 
-Each card: Club Name (`18`, Bold), short description (`13`, `#5B5342`), member badge `W = 100, H = 24` Fill `#D4C7A9`, `View Details →` (`#355E3B`).
+### `C2-Club-Detail`
+- Header row: `Software Development Club` (`X = 264, Y = 96`, size `24`, Bold)
+  - Subtitle: `Category: Software Engineering · 45 Members` (`Y = 132`, size `14`, `#5B5342`)
+  - Buttons: `Join Club` (Evergreen, `X = 1150, Y = 100`), `Edit Club` (Musket Brown, `X = 1284, Y = 100`)
+- Tabs: `Overview` | `Members` | `Events` at `Y = 168`; active underline Evergreen `W = 64, H = 3, Y = 190`; divider `Y = 193`
+- Overview Card: `W = 1080`, `H = 260`, `X = 264`, `Y = 216` — `About this club`, description, leadership info, `Active Club` badge (`#D4C7A9`)
+- Members Table Card: `W = 1080`, `H = 300`, `X = 264`, `Y = 504`
+  - Header Row: `W = 1080`, `H = 36`, Fill `#EAE2C6` — columns: `Name`, `Club Role`, `Joined Date`, `Actions`
+  - Example rows: Shon Lei Zaw (`club_leader`), Min Khant Nyan Tun (`technical_coordinator`), Student Name (`student`)
+  - Manage actions visible only to `admin`, `club_leader`, `vice_leader`
 
-### `C2-Club-Detail` ✅ (Software Development Club)
-- Title `Software Development Club` (`X = 264, Y = 96`, size `24`, Bold)
-- Subtitle `Category: Software Engineering · 45 Members` (`Y = 132`)
-- Buttons: `Join Club` (`X = 1150, W = 120, H = 40`, Evergreen), `Edit Club` (`X = 1284, W = 110, H = 40`, Musket Brown)
-- Tabs: `Overview` (active, Evergreen underline `X = 264, W = 64, H = 3, Y = 190`) | `Members` | `Events`
-- Overview card: `W = 1080, H = 260, X = 264, Y = 216`, Linen fill, Sandtone stroke
-- Members table card: `W = 1080, H = 300, X = 264, Y = 504`, header fill `#EAE2C6` (Almond)
-- Table columns: Name / Club Role / Joined Date / Actions (admin/leader/vice only)
-
-### `C3-Club-Form` ✅
-- Topbar title `Create Club` / `Edit Club`
-- Form card: `W = 1080, H = 720, X = 264, Y = 148`, Linen fill, Sandtone stroke, Radius `8`
-- Fields: Club Name (req), Category, Description (textarea), Leader, Vice Leader, Technical Coordinator, Event Coordinator
-- Buttons: `Save Club` (`X = 1044, Y = 780`, Evergreen), `Cancel` (`X = 920, Y = 780`, Musket Brown)
+### `C3-Club-Form`
+- Card container: `X = 264`, `Y = 148`, `W = 1080`, `H = 720`, Fill `#FAF6E8`, Stroke `#D6C6A8`, Radius `8`
+- Fields:
+  - Club Name (`X = 288, Y = 264, W = 496, H = 40`)
+  - Category (`X = 808, Y = 264, W = 496, H = 40`)
+  - Description textarea (`X = 288, Y = 348, W = 1016, H = 96`)
+  - Club Leader (`X = 288, Y = 488, W = 496, H = 40`)
+  - Vice Leader (`X = 808, Y = 488, W = 496, H = 40`)
+  - Technical Coordinator (`X = 288, Y = 572, W = 496, H = 40`)
+  - Event Coordinator (`X = 808, Y = 572, W = 496, H = 40`)
+- Buttons: `Save Club` (`X = 1044, Y = 780, W = 140, H = 40`, Evergreen), `Cancel` (`X = 920, Y = 780, W = 110, H = 40`, Musket Brown)
 - Validation error style: `#DC2626` Red
 
-### `D1-Course-List` ✅
-- Topbar title `Courses`
-- Action row: Search (`W = 360`), Filter `All Courses ▾` (`X = 640, W = 180`), `+ New Course` (`X = 1164, W = 180`, Evergreen; admin / club_leader / vice_leader / technical_coordinator)
-- 6 Course Cards 3×2: `W = 352, H = 200`, Fill `#FAF6E8`, Stroke `#D6C6A8`, Radius `8`
-- Card fields: Title, `Instructor: {name}`, description snippet, Lecture count badge `#D4C7A9`, Status badge (`Enrolled` Evergreen / `Open` Classic Cream), `View Course →`
-- Grid X: `264 / 640 / 1016`; Grid Y: `220 / 444`
+### `D1-Course-List`
+- Topbar title: `Courses`
+- Action row (`Y = 148`):
+  - Search input (`X = 264`, `W = 360`, `H = 40`)
+  - Filter dropdown (`All Courses ▾`) at `X = 640`, `W = 180`
+  - `+ New Course` button (`X = 1164`, `W = 180`, Evergreen) — visible to `admin`, `club_leader`, `vice_leader`, `technical_coordinator`
+- Course Cards 3×2:
+  - `W = 352`, `H = 200`, Fill `#FAF6E8`, Stroke `#D6C6A8`, Radius `8`
+  - X: `264 / 640 / 1016`, Y: `220 / 444`
+  - Inside: Title (`18px` Bold), Instructor (`13px` `#5B5342`), Description snippet (`13px`), Badges (`8 Lectures` `#D4C7A9`; status `Enrolled` `#355E3B` or `Open` `#FBF3C9`), `View Course →` (`#355E3B`)
+  - 6 sample courses listed in Figma
 
-### `D2-Course-Detail` ✅
-- Topbar title `Course Details`
-- Header: Course Title (`X = 264, Y = 96`, size `24`, Bold); subtitle `Instructor: {name} · 8 Lectures · Enrolled` (`Y = 132`)
-- Buttons: `Unenroll` / `Enroll` (`X = 1150, W = 120, H = 40`, Evergreen); `Edit Course` (`X = 1284, W = 120, H = 40`, Musket Brown)
-- Tabs: `Lectures` (active) | `Assignments` | `Enrolled Students`; active underline `X = 264, W = 64, H = 3, Y = 190`; divider `W = 1080, H = 1, Y = 193`
-- Lecture list card: `W = 1080, H = 420, X = 264, Y = 216`, Linen fill, Sandtone stroke, Radius `8`
-- Card heading `Course Lectures` (`X = 288, Y = 236`, size `16`, Bold)
-- **4 Lecture Rows** (no external link badge): each box `W = 1032, H = 64, X = 288`, Fill `#FFFFFF`, Stroke `#D6C6A8`, Radius `6`; Y = `276 / 352 / 428 / 504`
-  - Row content: numbered title (`15`, Bold, `#111111`), subtext `Posted: {date} · PDF` or `· Video` (`12`, `#5B5342`), right link `View Lecture →` (`13`, Bold, `#355E3B`, `X = 1185`)
-  - Example titles: `1. Introduction to Next.js & Supabase` (PDF), `2. TypeScript Basics for App Router` (Video), `3. Authentication & RLS Policies` (PDF), `4. Deploying to Vercel` (Video)
-- `+ Add Lecture` button: `W = 160, H = 40, X = 1184, Y = 660`, Evergreen (instructor/admin only)
+### `D2-Course-Detail`
+- Header: `Web Development Fundamentals` (`X = 264, Y = 96`), subtitle `Instructor: Shon Lei Zaw · 8 Lectures · Enrolled`
+- Buttons: `Unenroll` (Evergreen `X = 1150, Y = 100`), `Edit Course` (Musket Brown `X = 1284, Y = 100`)
+- Tabs: `Lectures` | `Assignments` | `Enrolled Students` (`Y = 168`)
+- Lecture List Card: `W = 1080, H = 420, X = 264, Y = 216` — heading `Course Lectures`
+  - 4 Lecture Rows (`W = 1032, H = 64`, white, Sandtone border): Title, `Posted: date · External Link`, `External Link` badge (`X = 1076`), `Open Resource →` link (`X = 1185`)
+- `+ Add Lecture` button (`X = 1184, Y = 660, W = 160, H = 40`, Evergreen)
 
-### `D3-Course-Form` ✅
-- Topbar title `Create Course` / `Edit Course`
-- Form card `W = 1080, H = 720, X = 264, Y = 148`
-- Fields: Course Title (full width), Description (textarea), Instructor select (must hold club_leader / vice_leader / technical_coordinator in that club), Club select, Status (`Draft` / `Published`)
-- Buttons: `Save Course` (`X = 1044, Y = 780`, Evergreen), `Cancel` (`X = 920, Y = 780`, Musket Brown)
+### `D3-Course-Form`
+- Duplicated from `C3-Club-Form`, fields reduced:
+  - Course Title (full width `X = 288, Y = 264, W = 1016`)
+  - Description textarea (`Y = 348, H = 96`)
+  - Instructor select (`X = 288, Y = 488, W = 496`) — must hold `club_leader` / `vice_leader` / `technical_coordinator` in the club
+  - Club select (`X = 808, Y = 488, W = 496`)
+  - Status (`Draft` / `Published`) at `X = 288, Y = 572, W = 496`
+- Buttons: `Save Course` (Evergreen), `Cancel` (Musket Brown)
 
-### `E1-Lecture-Form` ✅ (In-App PDF/Video Upload)
-- Topbar title `Add Lecture`
-- Form heading `Add New Lecture`; subtitle `Fill in the lecture details below.`
-- Form card `W = 1080, H = 680, X = 264, Y = 148`
-- **Fields:**
-  - Lecture Title (required, full width `W = 1016`, `Y = 264`)
-  - Description (textarea `W = 1016, H = 80`, `Y = 348`)
-  - **Material Type** select (`PDF File` / `Video`) at `X = 288, Y = 472, W = 496, H = 40`
-  - **Upload File** area (dashed box) `X = 808, Y = 472, W = 496, H = 120`:
-    - Text `📄 Drag & drop PDF or Video here`
-    - Helper `or click to browse (Max 50MB PDF / 200MB Video)`
-  - Optional `Video Embed URL` (`X = 288, Y = 634, W = 496, H = 40`) — placeholder `https://www.youtube.com/embed/...`
-  - Date / Order (`X = 808, Y = 634, W = 496, H = 40`) — placeholder `20 Dec 2026`
-- Buttons: `Save Lecture` (`X = 1034, Y = 736, W = 150, H = 40`, Evergreen), `Cancel` (`X = 900, Y = 736, W = 110, H = 40`, Musket Brown)
+### `E1-Lecture-Form`
+- Duplicated from `D3-Course-Form`, card height reduced to `580`
+- Fields:
+  - Lecture Title (`X = 288, Y = 264, W = 1016`)
+  - Description (`Y = 348, H = 80`)
+  - Resource Type (`External Link ▾`) at `X = 288, Y = 472, W = 496`
+  - Resource URL (`X = 808, Y = 472, W = 496`)
+  - Date / Order (`X = 288, Y = 556, W = 496`)
+- Buttons: `Save Lecture` (Evergreen `X = 1034, Y = 636`), `Cancel` (`X = 900, Y = 636`)
+- Note: `File/PDF upload deferred to Week 5–6. Phase 1 uses External Links only.`
 
-### `F1-GitHub-Settings` ✅
-- Topbar title `GitHub Settings`
-- Heading `GitHub Integration` (`X = 264, Y = 96`, size `24`, Bold); subtitle `Connect your GitHub account to submit assignments and track progress.` (`Y = 132`)
-- **Connection Status card:** `W = 1080, H = 180, X = 264, Y = 176`, Linen fill, Sandtone stroke, Radius `8`
-  - Heading `Connection Status` (`X = 288, Y = 196`, size `16`, Bold)
-  - Status badge `Not Connected` (`W = 110, H = 28, X = 288, Y = 228`, Desert Sand `#D4C7A9`, Radius `4`)
-  - Helper `Connect your GitHub account to link repositories to your submissions.` (`Y = 272`)
-  - `Connect GitHub` button (`W = 180, H = 40, X = 1140, Y = 296`, Evergreen)
-- **Connected Account Preview card (example state):** `W = 1080, H = 180, X = 264, Y = 380`
-  - Heading `Connected Account (Example)` (`Y = 400`)
-  - Account `@shonleizaw` (`X = 288, Y = 432`, size `15`, Bold)
-  - Badge `Connected` (`W = 100, H = 24, X = 288, Y = 464`, Evergreen `#355E3B`, text `#F4F3EF`)
-  - `Unlink` button (`W = 100, H = 40, X = 1220, Y = 430`, Red `#DC2626` — destructive action)
-- **Linked Repositories section:** heading `Linked Repositories` (`X = 264, Y = 588`, size `18`, Bold); card `W = 1080, H = 160, X = 264, Y = 624`, Linen fill, Sandtone stroke
-  - Empty state: `No repositories linked yet.` + `Once connected, your validated GitHub repositories will appear here.`
-- **Token Security Info box:** `W = 1080, H = 90, X = 264, Y = 804`, Fill `#FBF3C9` (Classic Cream), Stroke `#D6C6A8`, Radius `8`
-  - Heading `🔒 Token Security` (`X = 288, Y = 820`, size `14`, Bold)
-  - Text `Your access token is stored server-side in a protected table (github_tokens) and is never sent to the browser.` (`X = 288, Y = 846`, size `13`, `#5B5342`)
-
----
-
-## 5. Remaining Wireframes (Day 3)
+### `F1-GitHub-Settings`
+- Header: `GitHub Integration` (`X = 264, Y = 96`), subtitle
+- Status Card: `W = 1080, H = 160, X = 264, Y = 168`
+  - `Connection Status` (`Y = 188`)
+  - State text: `Not Connected` (`#DC2626`) or `Connected as @username` (`#355E3B`)
+  - Button `Connect GitHub` (`X = 1140, Y = 228, W = 180, H = 40`, Evergreen) / `Unlink` (`X = 1220`, Musket Brown)
+- Linked Repositories Card: `W = 1080, H = 260, X = 264, Y = 352`
+  - Empty state: `No repositories linked yet. Connect GitHub to get started.`
+  - OR repo row (`W = 1032, H = 60`) with `Linked` badge
+- Token Security Info Banner: `W = 1080, H = 96, X = 264, Y = 636`, Fill `#FBF3C9` (Classic Cream)
+  - `🔒 Token Security` + `Your access token is stored server-side in github_tokens and is never sent to the browser.`
 
 ### `G1-Assignment-Detail`
-- **Student view:** Title, description, due date, GitHub Repo URL input (validated against connected account), submission status badge (`Not Submitted` / `Submitted` / `Graded`), Submit button
-- **Instructor/Admin view:** list of student submissions + Grade/Feedback (only course instructor `courses.instructor_id = auth.uid()` or admin; RLS gates read access)
-- Late submission flagged in `#DC2626`
+- Header: `Assignment 1: Build a Landing Page` (`X = 264, Y = 96`), subtitle `Course: Web Development Fundamentals · Due: 31 Dec 2026`
+- Description Card: `W = 1080, H = 160, X = 264, Y = 168`
+- Submission Card: `W = 1080, H = 340, X = 264, Y = 352`
+  - `Your Submission` heading + status `Not Submitted` (`#DC2626`)
+  - Label `GitHub Repository URL *` (`Y = 416`)
+  - Input (`X = 288, Y = 442, W = 1016, H = 40`) placeholder `https://github.com/username/repo-name`
+  - Button `Submit Assignment` (`X = 1124, Y = 504, W = 180, H = 40`, Evergreen)
+  - Notes: repo visibility + late submission flagged in Red `#DC2626`
+- Optional Instructor View Section: Student Submissions table (`X = 264, Y = 716, W = 1080, H = 280`) — columns Student, GitHub Repo, Status, Grade
 
 ### `H1-Progress-Tracking`
-- **Student view:** progress bars per enrolled course, assignment completion table (own rows only per RLS `submissions_select_own`)
-- **Admin/Instructor/Club Leaders view:** club/course-level progress overview (per RLS `submissions_select_instructor` / `submissions_select_club_leader`)
+- Topbar title: `My Progress`
+- Header + subtitle (`X = 264, Y = 96`)
+- 3 Summary Cards (`W = 344, H = 100, Y = 168`):
+  - `2 Enrolled Courses` / `50% Avg Progress`
+  - `1 Pending Assignment` / `1 Completed`
+  - `6 / 12 Lectures` / `Completed`
+- Course Progress Card: `W = 1080, H = 320, X = 264, Y = 288`
+  - 2 course rows with progress bars (`W = 1032, H = 12`, bg `#D6C6A8`, fill 50% `#355E3B`) + `50%` label
+- Assignment Status Table Card: `W = 1080, H = 260, X = 264, Y = 632`
+  - Header Row (Almond) — columns: Assignment, Course, Due Date, Status
+  - Row 1: `Assignment 1: Build a Landing Page` | `Web Dev Fundamentals` | `31 Dec 2026` | `Submitted` (`#355E3B`)
+  - Row 2: `Assignment 2: Database Schema` | `Database Design` | `05 Jan 2027` | `Pending` (`#DC2626`)
 
 ### `I1-Knowledge-Transfer`
-- Header: `Knowledge Transfer`, Search, Category filter
-- `+ Add Document` visible per RBAC: `admin`, `club_leader`, `vice_leader`, `technical_coordinator` (technical category), `event_coordinator` (event/archive docs)
-- List/Grid: Title, Category, Author, Updated date, Visibility badge (`Public` `#D4C7A9`, `Club Members` `#9BA6AE`, `Leaders Only` `#3E3A32` + `#F4F3EF`)
-- Detail view: preview + open/download link
+- Header: `Knowledge Transfer` (`X = 264, Y = 96`), subtitle
+- Action row (`Y = 168`): Search input (`X = 264, W = 360`), Category filter (`All Categories ▾`, `X = 640, W = 180`), `+ Add Document` button (`X = 1164, W = 180`, Evergreen) — visible per RBAC
+- Document Cards 3×2 (`W = 352, H = 180`, Fill `#FAF6E8`, Stroke `#D6C6A8`, Radius `8`; X `264 / 640 / 1016`, Y `240 / 444`)
+  - Title, Category · version, Description snippet, Visibility badge, `View Document →` link
+  - Visibility badge colors:
+    - `Public` → `#D4C7A9` bg, `#111111` text
+    - `Club Members` → `#9BA6AE` bg, `#111111` text
+    - `Leaders Only` → `#3E3A32` bg, `#F4F3EF` text
+  - 5 sample docs:
+    1. Git Workflow Guide (Technical · v1.0) — Public
+    2. Club Event Planning Checklist (Event · v1.0) — Club Members
+    3. Next.js Setup & Deployment (Technical · v1.0) — Public
+    4. Club Budget Template (Admin · v1.0) — Leaders Only
+    5. Figma Design System Notes (Design · v1.0) — Public
 
 ---
 
-## 6. Definition of Done — UI States (All Screens)
+## 5. Definition of Done — UI States (All Screens)
 
 Every screen must implement:
 1. **Loading state:** skeleton blocks or spinner
-2. **Empty state:** friendly message + primary CTA
+2. **Empty state:** friendly message + primary CTA (e.g., `No courses yet`)
 3. **Error state:** inline alert in `#DC2626` with retry
 4. **Unauthorized state:** redirect to `/login` or 403 message
 5. **Mobile responsive:** sidebar collapses to hamburger drawer; forms stack vertically
 
 ---
 
-## 7. Build Progress Checklist
+## 6. Day 1–2 Build Progress
 
 - [x] `A1-login`
 - [x] `A2-Register`
 - [x] `B1-Dashboard-Admin`
 - [x] `B1-Dashboard-Student`
-- [x] `C1-Club-List` (7 existing MIIT clubs)
-- [x] `C2-Club-Detail` (Software Development Club)
+- [x] `C1-Club-List`
+- [x] `C2-Club-Detail`
 - [x] `C3-Club-Form`
 - [x] `D1-Course-List`
-- [x] `D2-Course-Detail` (In-App View — no external badge)
+- [x] `D2-Course-Detail`
 - [x] `D3-Course-Form`
-- [x] `E1-Lecture-Form` (PDF/Video Upload)
+- [x] `E1-Lecture-Form`
 - [x] `F1-GitHub-Settings`
-- [ ] `G1-Assignment-Detail`
-- [ ] `H1-Progress-Tracking`
-- [ ] `I1-Knowledge-Transfer`
+- [x] `G1-Assignment-Detail`
+- [x] `H1-Progress-Tracking`
+- [x] `I1-Knowledge-Transfer`
 
 ---
 
-## 8. Open Questions for Nes
+## 7. Resolved Decisions (from Nes review — Decisions Log #10)
 
-- [ ] Supabase Storage limits: PDF `50 MB` / Video `200 MB`? Confirm on Day 4.
-- [ ] Video upload vs embedded URL: allow both (upload optional, embed optional)?
-- [ ] Can students self-enroll in published courses, or only via club leader/tech coordinator?
-- [ ] Assignment submission Phase 1: GitHub URL only, or also text/file upload?
-- [ ] Notification bell Phase 1 = in-app only?
-
----
-
-## 9. Changelog
-
-| Date | Change | Author |
-|---|---|---|
-| 19 Dec 2026 | Initial spec (A1, A2, B1) | Min Khant |
-| 21 Dec 2026 | Added C1–F1; switched Lecture to In-App PDF/Video upload; 7 existing MIIT clubs; palette locked | Min Khant |
+- [x] **Student self-enroll:** Yes — students can self-enroll in any `is_published` course.
+- [x] **Non-enrolled access:** Course detail = public (to authenticated users); lectures = enrolled-only (or public if course `is_published`).
+- [x] **Assignment submission (Phase 1):** GitHub repository URL only. No text/file upload.
+- [x] **Notifications (Phase 1):** In-app only. No email/push.
