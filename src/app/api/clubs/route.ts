@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/get-user'
+import { clubSchema } from '@/lib/validations/club'
 
 export async function GET() {
   const user = await getCurrentUser()
@@ -9,7 +10,7 @@ export async function GET() {
   const adminClient = createAdminClient()
   const { data: clubs, error } = await adminClient
     .from('clubs')
-    .select('*')
+    .select('*, club_members(count)')
     .eq('is_active', true)
     .order('created_at', { ascending: false })
 
@@ -30,13 +31,19 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json()
+  const parsed = clubSchema.safeParse(body)
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.flatten().fieldErrors }, { status: 400 })
+  }
+
   const adminClient = createAdminClient()
   const { data, error } = await adminClient
     .from('clubs')
     .insert({
-      name: body.name,
-      slug: body.slug,
-      description: body.description,
+      name: parsed.data.name,
+      slug: parsed.data.slug,
+      description: parsed.data.description,
+      logo_url: parsed.data.logo_url || null,
       created_by: user.id,
     })
     .select()

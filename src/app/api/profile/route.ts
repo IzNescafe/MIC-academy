@@ -3,12 +3,10 @@ import { createClient, createAdminClient } from '@/lib/supabase/server'
 
 export async function GET() {
   const supabase = await createClient()
-  const { data: { user }, error } = await supabase.auth.getUser()
-
-  console.log('[api/profile] user:', user?.id ?? 'null', 'error:', error?.message ?? 'none')
+  const { data: { user } } = await supabase.auth.getUser()
 
   if (!user) {
-    return NextResponse.json({ error: 'Unauthorized', debug: error?.message }, { status: 401 })
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   const adminClient = createAdminClient()
@@ -18,7 +16,15 @@ export async function GET() {
     .eq('id', user.id)
     .single()
 
-  console.log('[api/profile] profile:', profile?.id ?? 'null')
+  if (!profile) {
+    return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
+  }
 
-  return NextResponse.json(profile)
+  const { data: role } = await adminClient
+    .from('roles')
+    .select('name')
+    .eq('id', profile.role_id)
+    .single()
+
+  return NextResponse.json({ ...profile, roles: role })
 }

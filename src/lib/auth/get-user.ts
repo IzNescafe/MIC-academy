@@ -6,7 +6,6 @@ export async function getCurrentUser() {
   noStore()
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-
   if (!user) return null
 
   const adminClient = createAdminClient()
@@ -15,7 +14,6 @@ export async function getCurrentUser() {
     .select('*')
     .eq('id', user.id)
     .single()
-
   if (!profile) return null
 
   const { data: role } = await adminClient
