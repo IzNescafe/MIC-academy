@@ -40,6 +40,76 @@ export async function POST(request: Request) {
   }
 
   const adminClient = createAdminClient()
+
+  // Fetch assignment to check requires_github
+  const { data: assignment } = await adminClient
+    .from('assignments')
+    .select('requires_github, course_id')
+    .eq('id', parsed.data.assignment_id)
+    .single()
+
+  if (!assignment) {
+    return NextResponse.json({ error: 'Assignment not found' }, { status: 404 })
+  }
+
+  // Repository validation if requires_github
+if (assignment.requires_github) {
+  const repoUrl = parsed.data.repo_url || ''
+  if (!repoUrl) {
+    return NextResponse.json({ error: 'Repository URL is required for this assignment' }, { status: 400 })
+  }
+
+  // Validate GitHub URL format
+  const repoMatch = repoUrl.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/?$/)
+  if (!repoMatch) {
+    return NextResponse.json({ error: 'Invalid GitHub repository URL' }, { status: 400 })
+  }
+
+  const [, owner, repo] = repoMatch
+
+  // Get user's GitHub account + token
+  const { data: ghAccount } = await adminClient
+    .from('github_accounts')
+    .select('github_username')
+    .eq('user_id', user.id)
+    .single()
+
+  if (!ghAccount) {
+    return NextResponse.json({ error: 'GitHub account not connected' }, { status: 400 })
+  }
+
+  // ✅ Check 1: Repo owner must be the student's GitHub username
+  if (ghAccount.github_username.toLowerCase() !== owner.toLowerCase()) {
+    return NextResponse.json(
+      { error: 'Repository must belong to your connected GitHub account' },
+      { status: 400 }
+    )
+  }
+
+  // Get token
+  const { data: tokenRow } = await adminClient
+    .from('github_tokens')
+    .select('access_token')
+    .eq('user_id', user.id)
+    .single()
+
+  if (!tokenRow) {
+    return NextResponse.json({ error: 'GitHub token missing' }, { status: 400 })
+  }
+
+  // ✅ Check 2: Verify repo exists and is accessible via GitHub API
+  const ghRes = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+    headers: {
+      Authorization: `Bearer ${tokenRow.access_token}`,
+      Accept: 'application/vnd.github+json',
+    },
+  })
+
+  if (!ghRes.ok) {
+    return NextResponse.json({ error: 'Repository not found or access denied' }, { status: 400 })
+  }
+}
+
   const { data, error } = await adminClient
     .from('submissions')
     .insert({
@@ -47,6 +117,7 @@ export async function POST(request: Request) {
       student_id: user.id,
       repo_url: parsed.data.repo_url || null,
       file_url: body.file_url || null,
+      file_urls: body.file_urls || [],
       status: 'submitted',
     })
     .select()
