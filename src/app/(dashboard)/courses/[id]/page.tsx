@@ -108,10 +108,9 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
                     </div>
                   </div>
 
-                  {/* Multiple files */}
                   {lecture.file_urls && lecture.file_urls.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2 border-t border-[#EAE2C6] pt-3">
-                      {lecture.file_urls.map((url: string, i: number) => (
+                      {lecture.file_urls.map((url, i) => (
                         <a
                           key={i}
                           href={url}
@@ -153,7 +152,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
               {assignmentList.map((assignment) => (
                 <div
                   key={assignment.id}
-                  className="rounded-lg border border-[#D6C6A8] bg-white p-4"
+                  className="rounded-lg border border-[#D6C6A8] bg-white p-4 hover:shadow-sm"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -171,10 +170,9 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
                     )}
                   </div>
 
-                  {/* Multiple files */}
                   {assignment.file_urls && assignment.file_urls.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2 border-t border-[#EAE2C6] pt-3">
-                      {assignment.file_urls.map((url: string, i: number) => (
+                      {assignment.file_urls.map((url, i) => (
                         <a
                           key={i}
                           href={url}
@@ -187,6 +185,15 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
                       ))}
                     </div>
                   )}
+
+                  <div className="mt-3 border-t border-[#EAE2C6] pt-3">
+                    <Link
+                      href={`/courses/${id}/assignments/${assignment.id}`}
+                      className="text-[13px] font-medium text-[#355E3B] underline"
+                    >
+                      View Assignment →
+                    </Link>
+                  </div>
                 </div>
               ))}
             </div>
