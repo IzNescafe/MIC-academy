@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { requireUser } from '@/lib/auth/get-user'
 import { createAdminClient } from '@/lib/supabase/server'
+import { EnrollButton } from './enroll-button'
 import type { Course, Club, Profile, Lecture, Assignment } from '@/types/database'
 
 type CourseDetail = Course & {
@@ -14,49 +15,73 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
   const { id } = await params
   const adminClient = createAdminClient()
 
-  const { data: course } = await adminClient
-    .from('courses')
-    .select('*, clubs(name), profiles(full_name)')
-    .eq('id', id)
-    .single()
+  const [courseRes, lecturesRes, assignmentsRes, enrollmentRes] = await Promise.all([
+    adminClient
+      .from('courses')
+      .select('*, clubs(name), profiles(full_name)')
+      .eq('id', id)
+      .single(),
+    adminClient
+      .from('lectures')
+      .select('*')
+      .eq('course_id', id)
+      .order('sequence', { ascending: true }),
+    adminClient
+      .from('assignments')
+      .select('*')
+      .eq('course_id', id)
+      .order('created_at', { ascending: false }),
+    adminClient
+      .from('course_enrollments')
+      .select('id')
+      .eq('course_id', id)
+      .eq('student_id', user.id)
+      .single(),
+  ])
 
+  const course = courseRes.data
   if (!course) notFound()
 
-  const { data: lectures } = await adminClient
-    .from('lectures')
-    .select('*')
-    .eq('course_id', id)
-    .order('sequence', { ascending: true })
-
-  const { data: assignments } = await adminClient
-    .from('assignments')
-    .select('*')
-    .eq('course_id', id)
-    .order('created_at', { ascending: false })
+  const lectures = lecturesRes.data
+  const assignments = assignmentsRes.data
+  const enrollment = enrollmentRes.data
 
   const courseDetail = course as CourseDetail
   const lectureList = (lectures ?? []) as Lecture[]
   const assignmentList = (assignments ?? []) as Assignment[]
+  const isEnrolled = !!enrollment
 
   const roleName = user.roles?.name
   const canManage =
     roleName === 'admin' ||
     ['club_leader', 'vice_leader', 'technical_coordinator'].includes(roleName ?? '') ||
     courseDetail.instructor_id === user.id
+  const isStudent = roleName === 'student'
 
   return (
-    <div className="mx-auto max-w-[1080px]">
+    <div className="mx-auto max-w-[1080px] p-6">
+      {/* Header */}
       <div className="mb-6">
         <Link href="/courses" className="text-[14px] text-[#355E3B]">
           ← Back to Courses
         </Link>
-        <h1 className="mt-2 text-[24px] font-bold text-[#111111]">{courseDetail.title}</h1>
-        <p className="mt-1 text-[14px] text-[#5B5342]">
-          {courseDetail.description || 'No description'}
-        </p>
-        <p className="mt-1 text-[12px] text-[#5B5342]">
-          Club: {courseDetail.clubs?.name || '—'} · Instructor: {courseDetail.profiles?.full_name || '—'}
-        </p>
+
+        <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 className="text-[24px] font-bold text-[#111111]">{courseDetail.title}</h1>
+            <p className="mt-1 text-[14px] text-[#5B5342]">
+              {courseDetail.description || 'No description'}
+            </p>
+            <p className="mt-1 text-[12px] text-[#5B5342]">
+              Club: {courseDetail.clubs?.name || '—'} · Instructor: {courseDetail.profiles?.full_name || '—'}
+            </p>
+          </div>
+
+          {/* Enroll Button — Student & Published course */}
+          {isStudent && courseDetail.is_published && (
+            <EnrollButton courseId={id} isEnrolled={isEnrolled} />
+          )}
+        </div>
       </div>
 
       <div className="space-y-6">
