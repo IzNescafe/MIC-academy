@@ -11,6 +11,7 @@ export default async function ClubsPage() {
     .from('clubs')
     .select('*, club_members(count)')
     .eq('is_active', true)
+    .eq('club_members.is_active', true)
     .order('created_at', { ascending: false })
 
   const clubList = (clubs ?? []) as Array<Club & { club_members: Array<{ count: number }> }>
