@@ -3,8 +3,6 @@ import { notFound } from 'next/navigation'
 import { requireUser } from '@/lib/auth/get-user'
 import { createAdminClient } from '@/lib/supabase/server'
 import { EnrollButton } from './enroll-button'
-import { PublishButton } from './publish-button'
-import type { Course, Club, Profile, Lecture, Assignment } from '@/types/database'
 
 type CourseDetail = Course & {
   clubs: Pick<Club, 'name'> | null
@@ -43,20 +41,14 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
   const course = courseRes.data
   if (!course) notFound()
 
+  const lectures = lecturesRes.data
+  const assignments = assignmentsRes.data
+  const enrollment = enrollmentRes.data
+
   const courseDetail = course as CourseDetail
-
-  const { data: membership } = await adminClient
-    .from('club_members')
-    .select('id')
-    .eq('club_id', courseDetail.club_id)
-    .eq('user_id', user.id)
-    .eq('is_active', true)
-    .single()
-
-  const isClubMember = !!membership
-  const isEnrolled = !!enrollmentRes.data
-  const lectureList = (lecturesRes.data ?? []) as Lecture[]
-  const assignmentList = (assignmentsRes.data ?? []) as Assignment[]
+  const lectureList = (lectures ?? []) as Lecture[]
+  const assignmentList = (assignments ?? []) as Assignment[]
+  const isEnrolled = !!enrollment
 
   const roleName = user.roles?.name
   const canManage =
@@ -67,6 +59,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
 
   return (
     <div className="mx-auto max-w-[1080px] p-6">
+      {/* Header */}
       <div className="mb-6">
         <Link href="/courses" className="text-[14px] text-[#355E3B]">
           ← Back to Courses
@@ -83,26 +76,10 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {isStudent && (
-              <>
-                {!isClubMember ? (
-                  <Link
-                    href={`/clubs/${courseDetail.club_id}`}
-                    className="h-[40px] rounded-md bg-[#D4C7A9] px-5 text-[14px] leading-[40px] text-[#111111]"
-                  >
-                    Join Club First
-                  </Link>
-                ) : courseDetail.is_published ? (
-                  <EnrollButton courseId={id} isEnrolled={isEnrolled} />
-                ) : null}
-              </>
-            )}
-
-            {canManage && (
-              <PublishButton courseId={id} isPublished={courseDetail.is_published} />
-            )}
-          </div>
+          {/* Enroll Button — Student & Published course */}
+          {isStudent && courseDetail.is_published && (
+            <EnrollButton courseId={id} isEnrolled={isEnrolled} />
+          )}
         </div>
       </div>
 

@@ -31,16 +31,6 @@ export default async function CoursesPage() {
     .select('*, clubs(name), profiles(full_name)')
     .order('created_at', { ascending: false })
 
-  if (isStudent) {
-    if (allowedClubIds.length > 0) {
-      query = query.in('club_id', allowedClubIds).eq('is_published', true)
-    } else {
-      query = query.eq('id', '00000000-0000-0000-0000-000000000000')
-    }
-  }
-
-  const { data: courses } = await query
-
   const { data: enrollments } = await adminClient
     .from('course_enrollments')
     .select('course_id')
@@ -65,11 +55,7 @@ export default async function CoursesPage() {
 
       {courseList.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[#D6C6A8] bg-[#FAF6E8] p-8 text-center">
-          <p className="text-sm text-[#5B5342]">
-            {isStudent && allowedClubIds.length === 0
-              ? 'Join a club to see its courses.'
-              : 'No courses yet.'}
-          </p>
+          <p className="text-sm text-[#5B5342]">No courses yet. Create the first one!</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -87,13 +73,15 @@ export default async function CoursesPage() {
                     {course.description || 'No description'}
                   </p>
                   <p className="mt-2 text-xs text-[#5B5342]">
-                    Club: {course.clubs?.name || '—'} · Instructor: {course.profiles?.full_name || '—'}
+                    Instructor: {course.profiles?.full_name || '—'}
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${
-                      isEnrolled ? 'bg-[#355E3B] text-white' : 'bg-[#FBF3C9] text-[#111111]'
+                      isEnrolled
+                        ? 'bg-[#355E3B] text-white'
+                        : 'bg-[#FBF3C9] text-[#111111]'
                     }`}
                   >
                     {isEnrolled ? 'Enrolled' : 'Open'}

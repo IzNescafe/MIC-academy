@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useState } from 'react'
@@ -18,19 +19,23 @@ export function EnrollButton({
     setLoading(true)
     setError(null)
 
-    const res = await fetch(`/api/courses/${courseId}/enroll`, {
-      method: isEnrolled ? 'DELETE' : 'POST',
-    })
+    try {
+      const res = await fetch(`/api/courses/${courseId}/enroll`, {
+        method: isEnrolled ? 'DELETE' : 'POST',
+      })
 
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}))
-      setError(data.error || 'Failed to update enrollment')
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}))
+        setError(data.error || 'Failed to update enrollment')
+        return
+      }
+
+      router.refresh()
+    } catch {
+      setError('Something went wrong. Please try again.')
+    } finally {
       setLoading(false)
-      return
     }
-
-    router.refresh()
-    setLoading(false)
   }
 
   return (

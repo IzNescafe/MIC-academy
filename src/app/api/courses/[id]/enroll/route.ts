@@ -12,32 +12,16 @@ export async function POST(
   const { id } = await params
   const adminClient = createAdminClient()
 
-  // Fetch course
+  // Check course is published
   const { data: course } = await adminClient
     .from('courses')
-    .select('id, is_published, club_id')
+    .select('id, is_published')
     .eq('id', id)
     .single()
 
   if (!course) return NextResponse.json({ error: 'Course not found' }, { status: 404 })
   if (!course.is_published) {
     return NextResponse.json({ error: 'Course is not published' }, { status: 400 })
-  }
-
-  // ✅ Club Membership check
-  const { data: membership } = await adminClient
-    .from('club_members')
-    .select('id')
-    .eq('club_id', course.club_id)
-    .eq('user_id', user.id)
-    .eq('is_active', true)
-    .single()
-
-  if (!membership) {
-    return NextResponse.json(
-      { error: 'You must join the club first' },
-      { status: 403 }
-    )
   }
 
   const { data, error } = await adminClient
