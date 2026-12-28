@@ -15,12 +15,9 @@ async function AuthLinks() {
 
   return (
     <>
-      <Link href="/login" className="rounded-md bg-button-gradient px-6 py-2.5 text-white shadow-sm">
-        Sign In
-      </Link>
       <Link href="/register" className="rounded-md border border-[#D6C6A8] bg-[#FAF6E8] px-6 py-2.5 text-[#111111]">
-        Register
-      </Link>
+  Register
+</Link>
     </>
   )
 }

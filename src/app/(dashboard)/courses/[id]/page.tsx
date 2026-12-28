@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { requireUser } from '@/lib/auth/get-user'
 import { createAdminClient } from '@/lib/supabase/server'
+import { EnrollButton } from './enroll-button'
+import { PublishButton } from './publish-button'
 import type { Course, Club, Profile, Lecture, Assignment } from '@/types/database'
 
 type CourseDetail = Course & {
@@ -14,53 +16,98 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
   const { id } = await params
   const adminClient = createAdminClient()
 
-  const { data: course } = await adminClient
-    .from('courses')
-    .select('*, clubs(name), profiles(full_name)')
-    .eq('id', id)
-    .single()
+  const [courseRes, lecturesRes, assignmentsRes, enrollmentRes] = await Promise.all([
+    adminClient
+      .from('courses')
+      .select('*, clubs(name), profiles(full_name)')
+      .eq('id', id)
+      .single(),
+    adminClient
+      .from('lectures')
+      .select('*')
+      .eq('course_id', id)
+      .order('sequence', { ascending: true }),
+    adminClient
+      .from('assignments')
+      .select('*')
+      .eq('course_id', id)
+      .order('created_at', { ascending: false }),
+    adminClient
+      .from('course_enrollments')
+      .select('id')
+      .eq('course_id', id)
+      .eq('student_id', user.id)
+      .single(),
+  ])
 
+  const course = courseRes.data
   if (!course) notFound()
 
-  const { data: lectures } = await adminClient
-    .from('lectures')
-    .select('*')
-    .eq('course_id', id)
-    .order('sequence', { ascending: true })
-
-  const { data: assignments } = await adminClient
-    .from('assignments')
-    .select('*')
-    .eq('course_id', id)
-    .order('created_at', { ascending: false })
-
   const courseDetail = course as CourseDetail
-  const lectureList = (lectures ?? []) as Lecture[]
-  const assignmentList = (assignments ?? []) as Assignment[]
+
+  const { data: membership } = await adminClient
+    .from('club_members')
+    .select('id')
+    .eq('club_id', courseDetail.club_id)
+    .eq('user_id', user.id)
+    .eq('is_active', true)
+    .single()
+
+  const isClubMember = !!membership
+  const isEnrolled = !!enrollmentRes.data
+  const lectureList = (lecturesRes.data ?? []) as Lecture[]
+  const assignmentList = (assignmentsRes.data ?? []) as Assignment[]
 
   const roleName = user.roles?.name
   const canManage =
     roleName === 'admin' ||
     ['club_leader', 'vice_leader', 'technical_coordinator'].includes(roleName ?? '') ||
     courseDetail.instructor_id === user.id
+  const isStudent = roleName === 'student'
 
   return (
-    <div className="mx-auto max-w-[1080px]">
+    <div className="mx-auto max-w-[1080px] p-6">
       <div className="mb-6">
         <Link href="/courses" className="text-[14px] text-[#355E3B]">
           ← Back to Courses
         </Link>
-        <h1 className="mt-2 text-[24px] font-bold text-[#111111]">{courseDetail.title}</h1>
-        <p className="mt-1 text-[14px] text-[#5B5342]">
-          {courseDetail.description || 'No description'}
-        </p>
-        <p className="mt-1 text-[12px] text-[#5B5342]">
-          Club: {courseDetail.clubs?.name || '—'} · Instructor: {courseDetail.profiles?.full_name || '—'}
-        </p>
+
+        <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 className="text-[24px] font-bold text-[#111111]">{courseDetail.title}</h1>
+            <p className="mt-1 text-[14px] text-[#5B5342]">
+              {courseDetail.description || 'No description'}
+            </p>
+            <p className="mt-1 text-[12px] text-[#5B5342]">
+              Club: {courseDetail.clubs?.name || '—'} · Instructor: {courseDetail.profiles?.full_name || '—'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {isStudent && (
+              <>
+                {!isClubMember ? (
+                  <Link
+                    href={`/clubs/${courseDetail.club_id}`}
+                    className="h-[40px] rounded-md bg-[#D4C7A9] px-5 text-[14px] leading-[40px] text-[#111111]"
+                  >
+                    Join Club First
+                  </Link>
+                ) : courseDetail.is_published ? (
+                  <EnrollButton courseId={id} isEnrolled={isEnrolled} />
+                ) : null}
+              </>
+            )}
+
+            {canManage && (
+              <PublishButton courseId={id} isPublished={courseDetail.is_published} />
+            )}
+          </div>
+        </div>
       </div>
 
       <div className="space-y-6">
-        {/* Lectures Section */}
+        {/* Lectures */}
         <div className="rounded-xl border border-[#D6C6A8] bg-[#FAF6E8] p-6 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-[18px] font-bold text-[#111111]">
@@ -81,10 +128,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
           ) : (
             <div className="space-y-3">
               {lectureList.map((lecture) => (
-                <div
-                  key={lecture.id}
-                  className="rounded-lg border border-[#D6C6A8] bg-white p-4"
-                >
+                <div key={lecture.id} className="rounded-lg border border-[#D6C6A8] bg-white p-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-[14px] font-medium text-[#111111]">
@@ -94,18 +138,16 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
                         {lecture.description || 'No description'}
                       </p>
                     </div>
-                    <div className="flex shrink-0 flex-wrap gap-2">
-                      {lecture.video_url && (
-                        <a
-                          href={lecture.video_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="rounded-md bg-[#D4C7A9] px-3 py-1 text-[12px] text-[#111111]"
-                        >
-                          External Link
-                        </a>
-                      )}
-                    </div>
+                    {lecture.video_url && (
+                      <a
+                        href={lecture.video_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-md bg-[#D4C7A9] px-3 py-1 text-[12px] text-[#111111]"
+                      >
+                        External Link
+                      </a>
+                    )}
                   </div>
 
                   {lecture.file_urls && lecture.file_urls.length > 0 && (
@@ -129,7 +171,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
           )}
         </div>
 
-        {/* Assignments Section */}
+        {/* Assignments */}
         <div className="rounded-xl border border-[#D6C6A8] bg-[#FAF6E8] p-6 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-[18px] font-bold text-[#111111]">
@@ -156,9 +198,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-[14px] font-medium text-[#111111]">
-                        {assignment.title}
-                      </p>
+                      <p className="text-[14px] font-medium text-[#111111]">{assignment.title}</p>
                       <p className="mt-1 text-[12px] text-[#5B5342]">
                         Due: {assignment.due_date ? new Date(assignment.due_date).toLocaleDateString() : '—'}
                       </p>
