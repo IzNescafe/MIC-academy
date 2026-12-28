@@ -30,7 +30,10 @@ export default function RegisterPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-auth-gradient">
-      <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md space-y-4 rounded-xl border border-[#D6C6A8] bg-[#FAF6E8]/90 p-8 shadow-lg backdrop-blur-sm">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="w-[400px] space-y-4 rounded-xl border border-[#D6C6A8] bg-[#FAF6E8]/90 p-8 shadow-xl backdrop-blur-md"
+      >
         <div>
           <h1 className="text-2xl font-bold text-[#111111]">Create Account</h1>
           <p className="mt-1 text-sm text-[#5B5342]">Join MIC Academy</p>
@@ -40,31 +43,27 @@ export default function RegisterPage() {
 
         <div>
           <label className="mb-1 block text-sm text-[#5B5342]">Full Name</label>
-          <Input {...register('fullName')} placeholder="Full Name" />
+          <Input {...register('fullName')} placeholder="Full Name" className="border-[#D6C6A8]" />
           {errors.fullName && <p className="mt-1 text-xs text-[#DC2626]">{errors.fullName.message}</p>}
         </div>
-
         <div>
           <label className="mb-1 block text-sm text-[#5B5342]">Email</label>
-          <Input {...register('email')} type="email" placeholder="Email" />
+          <Input {...register('email')} type="email" placeholder="Email" className="border-[#D6C6A8]" />
           {errors.email && <p className="mt-1 text-xs text-[#DC2626]">{errors.email.message}</p>}
         </div>
-
         <div>
           <label className="mb-1 block text-sm text-[#5B5342]">Password</label>
-          <Input {...register('password')} type="password" placeholder="Password" />
+          <Input {...register('password')} type="password" placeholder="Password" className="border-[#D6C6A8]" />
           {errors.password && <p className="mt-1 text-xs text-[#DC2626]">{errors.password.message}</p>}
         </div>
-
         <div>
           <label className="mb-1 block text-sm text-[#5B5342]">Confirm Password</label>
-          <Input {...register('confirmPassword')} type="password" placeholder="Confirm Password" />
+          <Input {...register('confirmPassword')} type="password" placeholder="Confirm Password" className="border-[#D6C6A8]" />
           {errors.confirmPassword && <p className="mt-1 text-xs text-[#DC2626]">{errors.confirmPassword.message}</p>}
         </div>
-
         <div>
           <label className="mb-1 block text-sm text-[#5B5342]">Roll Number (optional)</label>
-          <Input {...register('rollNumber')} placeholder="2022-MIIT-CSE-021" />
+          <Input {...register('rollNumber')} placeholder="2022-MIIT-CSE-021" className="border-[#D6C6A8]" />
         </div>
 
         <Button type="submit" disabled={isLoading} className="w-full bg-button-gradient text-white">
