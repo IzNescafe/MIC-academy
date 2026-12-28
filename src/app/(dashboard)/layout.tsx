@@ -7,7 +7,7 @@ import {
   Users,
   BookOpen,
   ClipboardList,
-  Code2, // Github အစား
+  Code2,
   TrendingUp,
   BookMarked,
   UserCog,
@@ -15,52 +15,101 @@ import {
   GraduationCap,
 } from 'lucide-react'
 
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Dashboard: LayoutDashboard,
-  Clubs: Users,
-  Courses: BookOpen,
-  Assignments: ClipboardList,
-  GitHub: Code2, // ဒီနေရာမှာ Code2 ကို သုံးပါ
-  Progress: TrendingUp,
-  Knowledge: BookMarked,
-  Users: UserCog,
-  Settings: Settings,
-  'My Enrollments': GraduationCap,
+type NavItem = {
+  label: string
+  href: string
+  icon: React.ComponentType<{ className?: string }>
 }
 
 async function DashboardShell({ children }: { children: React.ReactNode }) {
   const user = await requireUser()
-  const roleName = user.roles?.name ?? 'student'
 
-  const navItems: Record<string, string[]> = {
-    admin: ['Dashboard', 'Clubs', 'Courses', 'Assignments', 'GitHub', 'Progress', 'Knowledge', 'Users', 'Settings'],
-    club_leader: ['Dashboard', 'Clubs', 'Courses', 'Assignments', 'GitHub', 'Progress', 'Knowledge'],
-    vice_leader: ['Dashboard', 'Clubs', 'Courses', 'Assignments', 'GitHub', 'Progress', 'Knowledge'],
-    technical_coordinator: ['Dashboard', 'Clubs', 'Courses', 'Assignments', 'GitHub', 'Progress', 'Knowledge'],
-    event_coordinator: ['Dashboard', 'Clubs', 'Courses', 'Assignments', 'GitHub', 'Progress', 'Knowledge'],
-    student: ['Dashboard', 'Clubs', 'Courses', 'Assignments', 'GitHub', 'Progress', 'Knowledge', 'My Enrollments'],
+  // roles join returns an array in Supabase; handle both array and object
+  const rolesField = user.roles as unknown as { name: string } | { name: string }[] | null
+  const roleName = Array.isArray(rolesField)
+    ? rolesField[0]?.name ?? 'student'
+    : rolesField?.name ?? 'student'
+
+  const navMap: Record<string, NavItem[]> = {
+    admin: [
+      { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+      { label: 'Clubs', href: '/clubs', icon: Users },
+      { label: 'Courses', href: '/courses', icon: BookOpen },
+      { label: 'Assignments', href: '/assignments', icon: ClipboardList },
+      { label: 'GitHub', href: '/github', icon: Code2 },
+      { label: 'Progress', href: '/progress', icon: TrendingUp },
+      { label: 'Knowledge', href: '/knowledge', icon: BookMarked },
+      { label: 'Users', href: '/users', icon: UserCog },
+      { label: 'Settings', href: '/settings', icon: Settings },
+    ],
+    club_leader: [
+      { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+      { label: 'Clubs', href: '/clubs', icon: Users },
+      { label: 'Courses', href: '/courses', icon: BookOpen },
+      { label: 'Assignments', href: '/assignments', icon: ClipboardList },
+      { label: 'GitHub', href: '/github', icon: Code2 },
+      { label: 'Progress', href: '/progress', icon: TrendingUp },
+      { label: 'Knowledge', href: '/knowledge', icon: BookMarked },
+      { label: 'Users', href: '/users', icon: UserCog },
+    ],
+    vice_leader: [
+      { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+      { label: 'Clubs', href: '/clubs', icon: Users },
+      { label: 'Courses', href: '/courses', icon: BookOpen },
+      { label: 'Assignments', href: '/assignments', icon: ClipboardList },
+      { label: 'GitHub', href: '/github', icon: Code2 },
+      { label: 'Progress', href: '/progress', icon: TrendingUp },
+      { label: 'Knowledge', href: '/knowledge', icon: BookMarked },
+    ],
+    technical_coordinator: [
+      { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+      { label: 'Clubs', href: '/clubs', icon: Users },
+      { label: 'Courses', href: '/courses', icon: BookOpen },
+      { label: 'Assignments', href: '/assignments', icon: ClipboardList },
+      { label: 'GitHub', href: '/github', icon: Code2 },
+      { label: 'Progress', href: '/progress', icon: TrendingUp },
+      { label: 'Knowledge', href: '/knowledge', icon: BookMarked },
+    ],
+    event_coordinator: [
+      { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+      { label: 'Clubs', href: '/clubs', icon: Users },
+      { label: 'Courses', href: '/courses', icon: BookOpen },
+      { label: 'Assignments', href: '/assignments', icon: ClipboardList },
+      { label: 'GitHub', href: '/github', icon: Code2 },
+      { label: 'Progress', href: '/progress', icon: TrendingUp },
+      { label: 'Knowledge', href: '/knowledge', icon: BookMarked },
+    ],
+    student: [
+      { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+      { label: 'Clubs', href: '/clubs', icon: Users },
+      { label: 'Courses', href: '/courses', icon: BookOpen },
+      { label: 'Assignments', href: '/assignments', icon: ClipboardList },
+      { label: 'GitHub', href: '/github', icon: Code2 },
+      { label: 'Progress', href: '/progress', icon: TrendingUp },
+      { label: 'Knowledge', href: '/knowledge', icon: BookMarked },
+      { label: 'My Enrollments', href: '/my-enrollments', icon: GraduationCap },
+    ],
   }
 
-  const items = navItems[roleName] || navItems.student
+  const navItems = navMap[roleName] ?? navMap.student
   const badgeColor = roleName === 'admin' ? 'bg-[#3E3A32]' : 'bg-[#9BA6AE]'
 
   return (
     <div className="flex min-h-screen bg-page-gradient">
-      {/* Sidebar — Dark Bronze with gradient */}
       <aside className="flex w-60 flex-col bg-sidebar-gradient p-4 text-[#F4F3EF]">
         <h2 className="mb-6 px-3 text-lg font-bold">MIC Academy</h2>
 
         <nav className="flex-1 space-y-1">
-          {items.map((item) => {
-            const Icon = iconMap[item] ?? LayoutDashboard
+          {navItems.map((item) => {
+            const Icon = item.icon
             return (
               <Link
-                key={item}
-                href={`/${item.toLowerCase().replace(/\s+/g, '-')}`}
+                key={item.href}
+                href={item.href}
                 className="group flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors hover:bg-[#355E3B]/60"
               >
                 <Icon className="h-5 w-5 shrink-0 text-[#D4C7A9] group-hover:text-white" />
-                <span>{item}</span>
+                <span>{item.label}</span>
               </Link>
             )
           })}
@@ -76,7 +125,6 @@ async function DashboardShell({ children }: { children: React.ReactNode }) {
         </form>
       </aside>
 
-      {/* Main content */}
       <div className="flex flex-1 flex-col">
         <header className="flex items-center justify-between border-b border-[#D6C6A8] bg-[#FAF6E8]/80 px-6 py-3 backdrop-blur-sm">
           <span className="text-sm font-medium text-[#111111]">Dashboard</span>
@@ -95,7 +143,13 @@ async function DashboardShell({ children }: { children: React.ReactNode }) {
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-page-gradient">Loading…</div>}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-page-gradient">
+          Loading…
+        </div>
+      }
+    >
       <DashboardShell>{children}</DashboardShell>
     </Suspense>
   )

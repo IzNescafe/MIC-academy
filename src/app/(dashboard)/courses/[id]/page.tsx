@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import { requireUser } from '@/lib/auth/get-user'
 import { createAdminClient } from '@/lib/supabase/server'
 import { EnrollButton } from './enroll-button'
-import type { Course, Club, Profile, Lecture, Assignment } from '@/types/database'
 
 type CourseDetail = Course & {
   clubs: Pick<Club, 'name'> | null
@@ -85,7 +84,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
       </div>
 
       <div className="space-y-6">
-        {/* Lectures Section */}
+        {/* Lectures */}
         <div className="rounded-xl border border-[#D6C6A8] bg-[#FAF6E8] p-6 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-[18px] font-bold text-[#111111]">
@@ -106,10 +105,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
           ) : (
             <div className="space-y-3">
               {lectureList.map((lecture) => (
-                <div
-                  key={lecture.id}
-                  className="rounded-lg border border-[#D6C6A8] bg-white p-4"
-                >
+                <div key={lecture.id} className="rounded-lg border border-[#D6C6A8] bg-white p-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-[14px] font-medium text-[#111111]">
@@ -119,18 +115,16 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
                         {lecture.description || 'No description'}
                       </p>
                     </div>
-                    <div className="flex shrink-0 flex-wrap gap-2">
-                      {lecture.video_url && (
-                        <a
-                          href={lecture.video_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="rounded-md bg-[#D4C7A9] px-3 py-1 text-[12px] text-[#111111]"
-                        >
-                          External Link
-                        </a>
-                      )}
-                    </div>
+                    {lecture.video_url && (
+                      <a
+                        href={lecture.video_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-md bg-[#D4C7A9] px-3 py-1 text-[12px] text-[#111111]"
+                      >
+                        External Link
+                      </a>
+                    )}
                   </div>
 
                   {lecture.file_urls && lecture.file_urls.length > 0 && (
@@ -154,7 +148,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
           )}
         </div>
 
-        {/* Assignments Section */}
+        {/* Assignments */}
         <div className="rounded-xl border border-[#D6C6A8] bg-[#FAF6E8] p-6 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-[18px] font-bold text-[#111111]">
@@ -181,9 +175,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ i
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-[14px] font-medium text-[#111111]">
-                        {assignment.title}
-                      </p>
+                      <p className="text-[14px] font-medium text-[#111111]">{assignment.title}</p>
                       <p className="mt-1 text-[12px] text-[#5B5342]">
                         Due: {assignment.due_date ? new Date(assignment.due_date).toLocaleDateString() : '—'}
                       </p>

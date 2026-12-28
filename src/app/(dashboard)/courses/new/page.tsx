@@ -33,14 +33,12 @@ export default function NewCoursePage() {
       })
       .catch(() => router.push('/login'))
 
-    fetch('/api/clubs')
-      .then((r) => r.json())
-      .then((data: Club[]) => setClubs(data))
+    fetch('/api/clubs').then((r) => r.json()).then((data: Club[]) => setClubs(data))
   }, [router])
 
   const { register, handleSubmit, formState: { errors } } = useForm<CourseInput>({
     resolver: zodResolver(courseSchema),
-    defaultValues: { is_published: false },
+    defaultValues: { is_published: true },
   })
 
   const onSubmit = async (data: CourseInput) => {
@@ -64,10 +62,10 @@ export default function NewCoursePage() {
 
   if (!authorized) {
     return (
-      <div className="mx-auto max-w-[720px] p-6">
-        <div className="rounded-xl border border-[#D6C6A8] bg-card-gradient p-6 text-center">
+      <div className="mx-auto max-w-[1080px] p-6">
+        <div className="rounded-xl border border-[#D6C6A8] bg-[#FAF6E8] p-6 text-center">
           <p className="text-sm text-[#DC2626]">You do not have permission to create courses.</p>
-          <Button onClick={() => router.push('/courses')} className="mt-4 bg-button-gradient text-white">
+          <Button onClick={() => router.push('/courses')} className="mt-4 bg-[#355E3B] text-white">
             Back to Courses
           </Button>
         </div>
@@ -76,59 +74,43 @@ export default function NewCoursePage() {
   }
 
   return (
-    <div className="mx-auto max-w-[720px]">
+    <div className="mx-auto max-w-[1080px]">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-[#111111]">Create New Course</h1>
-        <p className="mt-1 text-sm text-[#5B5342]">Fill in the course information below.</p>
+        <h1 className="text-[24px] font-bold text-[#111111]">Create New Course</h1>
+        <p className="mt-1 text-[14px] text-[#5B5342]">Fill in the course information below.</p>
       </div>
 
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="space-y-5 rounded-xl border border-[#D6C6A8] bg-card-gradient p-6 shadow-sm"
-      >
-        {error && <p className="rounded-md bg-red-50 p-2 text-sm text-[#DC2626]">{error}</p>}
+      <form onSubmit={handleSubmit(onSubmit)} className="rounded-xl border border-[#D6C6A8] bg-[#FAF6E8] p-6 shadow-sm">
+        {error && <p className="mb-4 rounded-md bg-red-50 p-2 text-sm text-[#DC2626]">{error}</p>}
 
-        <div>
-          <label className="mb-1 block text-sm font-medium text-[#111111]">
+        <div className="mb-4">
+          <label className="mb-1 block text-[14px] font-medium text-[#111111]">
             Course Title <span className="text-[#DC2626]">*</span>
           </label>
           <Input {...register('title')} placeholder="e.g. Web Development Fundamentals" />
           {errors.title && <p className="mt-1 text-xs text-[#DC2626]">{errors.title.message}</p>}
         </div>
 
-        <div>
-          <label className="mb-1 block text-sm font-medium text-[#111111]">
+        <div className="mb-4">
+          <label className="mb-1 block text-[14px] font-medium text-[#111111]">
             Description <span className="text-[#DC2626]">*</span>
           </label>
           <textarea
             {...register('description')}
             rows={3}
             placeholder="Course overview and learning objectives..."
-            className="w-full rounded-md border border-[#D6C6A8] bg-white px-3 py-2 text-sm"
+            className="w-full rounded-md border border-[#D6C6A8] bg-white px-3 py-2 text-[14px]"
           />
-          {errors.description && <p className="mt-1 text-xs text-[#DC2626]">{errors.description.message}</p>}
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="mb-4 grid grid-cols-2 gap-6">
           <div>
-            <label className="mb-1 block text-sm font-medium text-[#111111]">
-              Instructor <span className="text-[#DC2626]">*</span>
+            <label className="mb-1 block text-[14px] font-medium text-[#111111]">
+              Club <span className="text-[#DC2626]">*</span>
             </label>
             <select
-              {...register('instructor_id')}
-              className="w-full rounded-md border border-[#D6C6A8] bg-white px-3 py-2 text-sm"
-            >
-              <option value="">Select instructor...</option>
-              {/* TODO: Fetch leaders/vice/tech coordinators for the selected club */}
-            </select>
-            {errors.instructor_id && <p className="mt-1 text-xs text-[#DC2626]">{errors.instructor_id.message}</p>}
-          </div>
-
-          <div>
-            <label className="mb-1 block text-sm font-medium text-[#111111]">Club</label>
-            <select
               {...register('club_id')}
-              className="w-full rounded-md border border-[#D6C6A8] bg-white px-3 py-2 text-sm"
+              className="h-[40px] w-full rounded-md border border-[#D6C6A8] bg-white px-3 text-[14px]"
             >
               <option value="">Select a club</option>
               {clubs.map((c) => (
@@ -137,32 +119,35 @@ export default function NewCoursePage() {
             </select>
             {errors.club_id && <p className="mt-1 text-xs text-[#DC2626]">{errors.club_id.message}</p>}
           </div>
+
+          <div>
+            <label className="mb-1 block text-[14px] font-medium text-[#111111]">Status</label>
+            <select
+              {...register('is_published', { setValueAs: (v) => v === 'true' })}
+              defaultValue="true"
+              className="h-[40px] w-full rounded-md border border-[#D6C6A8] bg-white px-3 text-[14px]"
+            >
+              <option value="true">Published</option>
+              <option value="false">Draft</option>
+            </select>
+          </div>
         </div>
 
-        <div>
-          <label className="mb-1 block text-sm font-medium text-[#111111]">Status</label>
-          <select
-            {...register('is_published', { setValueAs: (v) => v === 'true' })}
-            className="w-full rounded-md border border-[#D6C6A8] bg-white px-3 py-2 text-sm"
-            defaultValue="false"
-          >
-            <option value="false">Draft</option>
-            <option value="true">Published</option>
-          </select>
-        </div>
-
-        <div className="flex justify-end gap-3 pt-4">
-          <Button
+        <div className="flex justify-end gap-3 pt-2">
+          <button
             type="button"
-            variant="outline"
             onClick={() => router.push('/courses')}
-            className="border-[#5B5342] bg-[#5B5342] text-white hover:bg-[#3E3A32]"
+            className="h-[40px] rounded-md bg-[#5B5342] px-5 text-[14px] text-[#F4F3EF]"
           >
             Cancel
-          </Button>
-          <Button type="submit" disabled={isLoading} className="bg-button-gradient text-white">
-            {isLoading ? 'Saving...' : 'Save Course'}
-          </Button>
+          </button>
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="h-[40px] rounded-md bg-[#355E3B] px-5 text-[14px] text-[#F4F3EF]"
+          >
+            {isLoading ? 'Creating...' : 'Create Course'}
+          </button>
         </div>
       </form>
     </div>

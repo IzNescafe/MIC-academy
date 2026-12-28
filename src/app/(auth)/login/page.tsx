@@ -58,9 +58,8 @@ export default function LoginPage() {
         </Button>
 
         <p className="text-center text-sm text-[#5B5342]">
-          Don&apos;t have an account?{' '}
-          <Link href="/register" className="text-[#355E3B] underline">Register</Link>
-        </p>
+  Accounts are provided by MIC administrators.
+</p>
       </form>
     </div>
   )

@@ -26,10 +26,7 @@ export async function POST(
 
   const { data, error } = await adminClient
     .from('course_enrollments')
-    .insert({
-      course_id: id,
-      student_id: user.id,
-    })
+    .insert({ course_id: id, student_id: user.id })
     .select()
     .single()
 

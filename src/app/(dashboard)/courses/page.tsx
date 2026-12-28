@@ -12,7 +12,21 @@ export default async function CoursesPage() {
   const user = await requireUser()
   const adminClient = createAdminClient()
 
-  const { data: courses } = await adminClient
+  const roleName = user.roles?.name ?? ''
+  const isStudent = roleName === 'student'
+  const isAdminOrLeader = ['admin', 'club_leader', 'vice_leader', 'technical_coordinator'].includes(roleName)
+
+  let allowedClubIds: string[] = []
+  if (isStudent) {
+    const { data: memberships } = await adminClient
+      .from('club_members')
+      .select('club_id')
+      .eq('user_id', user.id)
+      .eq('is_active', true)
+    allowedClubIds = (memberships ?? []).map((m) => m.club_id)
+  }
+
+  let query = adminClient
     .from('courses')
     .select('*, clubs(name), profiles(full_name)')
     .order('created_at', { ascending: false })
@@ -24,28 +38,12 @@ export default async function CoursesPage() {
 
   const enrolledCourseIds = new Set((enrollments ?? []).map((e) => e.course_id))
   const courseList = (courses ?? []) as CourseWithRelations[]
-  const canCreate = ['admin', 'club_leader', 'vice_leader', 'technical_coordinator'].includes(
-    user.roles?.name ?? ''
-  )
 
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <h1 className="mr-auto text-2xl font-bold text-[#111111]">Courses</h1>
-
-        <input
-          type="text"
-          placeholder="Search courses..."
-          className="h-10 w-[360px] rounded-md border border-[#D6C6A8] bg-[#FAF6E8] px-3 text-sm"
-        />
-
-        <select className="h-10 w-[160px] rounded-md border border-[#D6C6A8] bg-[#FAF6E8] px-2 text-sm">
-          <option>All</option>
-          <option>Enrolled</option>
-          <option>Instructing</option>
-        </select>
-
-        {canCreate && (
+        {isAdminOrLeader && (
           <Link
             href="/courses/new"
             className="flex h-10 w-[160px] items-center justify-center rounded-md bg-[#355E3B] text-sm font-medium text-white shadow-sm"
