@@ -4,6 +4,14 @@ import { requireUser } from '@/lib/auth/get-user'
 import { createAdminClient } from '@/lib/supabase/server'
 import { EnrollButton } from './enroll-button'
 
+import type {
+  Course,
+  Club,
+  Profile,
+  Lecture,
+  Assignment,
+} from '@/types/database'
+
 type CourseDetail = Course & {
   clubs: Pick<Club, 'name'> | null
   profiles: Pick<Profile, 'full_name'> | null
